@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0a192f">
+<meta name="theme-color" content="#08b0a0">
 <link rel="canonical" href="https://mysechko.it/armanini/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mysechko.it">
@@ -21,197 +21,26 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Biglietto da visita di Volodymyr Mysechko, commerciale B2B di Troticoltura Armanini: contatti commerciali e ufficio ordini.">
-<style>
-  /* Colori presi da armanini.it (verde acqua, verde scuro) + blu; niente oro e niente arancione. Carattere Poppins */
-  :root{
-    --navy:#005f5c; --navy2:#00837f; --teal:#08b0a0; --teal-soft:#d6f3ef;
-    --blue:#0a5c8a;
-    --bg:#f1fbfa; --card:#ffffff; --text:#333333; --muted:#5f6f6d; --line:#dcefeb;
-    --radius:16px; --max:640px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
-  a{color:inherit}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
-
-  /* Testata */
-  header{background:linear-gradient(120deg,var(--navy) 0%,var(--teal) 100%);color:#fff;padding:20px 0 76px}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-  .logo-box{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--teal);display:grid;place-items:center;font-size:10px;text-align:center;line-height:1.1;color:var(--navy2);font-weight:700}
-  .logo img{height:64px;width:auto;display:block}
-  .lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
-  .lang button{background:none;border:0;color:#fff;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;opacity:.8}
-  .lang button.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
-  .person{display:flex;gap:16px;align-items:center}
-  .avatar{flex:0 0 76px;height:76px;border-radius:50%;background:#fff;color:var(--navy2);border:3px solid var(--teal-soft);display:grid;place-items:center;font-size:28px;font-weight:700}
-  h1{font-size:26px;line-height:1.15;font-weight:700}
-  .role{color:#fff;font-size:15px;margin-top:4px;font-weight:600;opacity:.95}
-  .place{color:var(--teal-soft);font-size:14px}
-
-  /* Pulsanti contatto */
-  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-52px}
-  .act{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:0;border-radius:var(--radius);padding:14px 4px;box-shadow:0 10px 30px rgba(10,25,47,.10);text-decoration:none;font:inherit;font-size:13px;font-weight:600;color:var(--navy2);cursor:pointer}
-  .act svg{width:26px;height:26px}
-  .act:hover{filter:brightness(.97)}
-
-  /* Sezioni */
-  section{margin-top:28px}
-  h2{font-size:20px;font-weight:600;margin-bottom:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-  .card + .card{margin-top:12px}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .row small{display:block;color:var(--muted);font-size:13px}
-  .row a{font-weight:600;color:var(--navy2);text-decoration:none;text-align:right;word-break:break-word}
-
-  /* Come funziona + ruoli */
-  .steps{list-style:none;counter-reset:s}
-  .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
-  .steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-  .steps b{display:block}
-  .steps span{color:var(--muted);font-size:14px}
-  .who{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--navy2);margin-bottom:2px}
-  .card.me .who{color:var(--blue)}
-  .intro{color:var(--muted);font-size:14px;margin-bottom:6px}
-  .weblink{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--blue) 0%,var(--navy2) 55%,var(--teal) 100%);box-shadow:0 8px 20px rgba(0,95,92,.18)}
-  .weblink:hover{filter:brightness(1.06)}
-  .weblink img{height:46px;width:auto;flex:0 0 auto}
-  .weblink span{flex:1;line-height:1.3}
-  .weblink b{display:block;font-size:15px}
-  .weblink small{opacity:.85;font-size:13px}
-  .weblink .arrow{flex:0 0 auto;font-size:22px}
-  .card.office{border-left:4px solid var(--navy2)}
-  .card.me{border-left:4px solid var(--blue)}
-  h2{color:var(--navy)}
-
-  .home{display:block;margin-top:28px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-decoration:none;font-weight:600;color:var(--navy2)}
-  .home small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-  footer{margin:36px 0 40px;color:var(--muted);font-size:13px;text-align:center}
-  footer p + p{margin-top:4px}
-
-  @media (max-width:380px){
-    .act{font-size:12px}
-  }
-  .qrbox{text-align:center;padding:18px}
-  .qrbox img{width:220px;height:220px;max-width:100%;background:#fff;border-radius:12px}
-  .qrbox p{color:var(--muted);font-size:14px;margin-top:8px}
-  details.orders{background:#f7faf9;border:1px solid var(--line);border-radius:var(--radius)}
-  details.orders summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer}
-  details.orders summary::-webkit-details-marker{display:none}
-  details.orders .q b{display:block;font-size:15px;color:var(--muted);font-weight:600}
-  details.orders .q small{color:var(--muted);font-size:13px}
-  details.orders .chev{font-size:18px;color:var(--muted);transition:transform .2s}
-  details.orders[open] .chev{transform:rotate(180deg)}
-  details.orders .obody{padding:0 18px 12px;border-top:1px solid var(--line)}
-  details.orders .obody .intro{margin-top:12px}
-  details.orders .row a{color:var(--muted)}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <div class="top">
-      <div class="logo">
-        <img src="LOGO%20ARMANINI/logo-armanini-bianco.png" alt="Troticoltura Armanini">
-        Troticoltura Armanini
-      </div>
-      <div class="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" data-lang="it" class="on">IT</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-    </div>
-    <div class="person">
-      <div class="avatar">VM</div>
-      <div>
-        <h1>Volodymyr Mysechko</h1>
-        <div class="role" data-en="B2B Sales Representative">Commerciale B2B</div>
-        <div class="place" data-en="Trout and char from Trentino">Trota e salmerino del Trentino</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="actions">
-    <a class="act" id="a-call" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
-      <span data-en="Call">Chiama</span>
-    </a>
-    <a class="act" id="a-wa" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 01-2-2l1-1-1-2z"/></svg>
-      WhatsApp
-    </a>
-    <a class="act" id="a-mail" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      Email
-    </a>
-    <button class="act" id="a-vcf" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0114 0"/><path d="M19 8v6M16 11h6"/></svg>
-      <span data-en="Save">Salva</span>
-    </button>
-  </div>
-
-  <section>
-    <h2 data-en="How it works">Come funziona</h2>
-    <div class="card">
-      <ol class="steps">
-        <li><div><b data-en="Contact me">Contattate me</b><span data-en="I present the products and send you the price list.">Vi presento i prodotti e vi mando il listino.</span></div></li>
-        <li><div><b data-en="We agree on the terms">Concordiamo le condizioni</b><span data-en="Prices, formats, delivery days and payment terms.">Prezzi, formati, giorni di consegna e pagamenti.</span></div></li>
-        <li><div><b data-en="Send your orders to the office">Inviate gli ordini all'ufficio</b><span data-en="Once everything is agreed, orders go directly to the Armanini orders office.">Quando è tutto concordato, gli ordini vanno direttamente all'ufficio ordini Armanini.</span></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-en="Sales contact">Commerciale</h2>
-    <div class="card me">
-      <div class="who" data-en="Contact me for">Contattatemi per</div>
-      <p class="intro" data-en="Price list and prices · commercial terms · new partnerships · new products.">Listino e prezzi · condizioni commerciali · nuove collaborazioni · nuovi prodotti.</p>
-      <div class="row"><div><small data-en="Phone / WhatsApp">Telefono / WhatsApp</small></div><a id="t-phone" href="tel:+393248719456">+39 324 871 9456</a></div>
-      <div class="row"><div><small>Email</small></div><a id="t-mail" href="#"></a></div>
-      <div class="row"><div><small>LinkedIn</small></div><a href="https://www.linkedin.com/in/volodymyr-mysechko/" target="_blank" rel="noopener">volodymyr-mysechko</a></div>    </div>
-  </section>
-
-  <section>
-    <details class="orders">
-      <summary><span class="q"><b data-en="Already a customer?">Sei già cliente?</b><small data-en="Contacts of the Armanini orders office">Contatti dell'ufficio ordini Armanini</small></span><span class="chev" aria-hidden="true">▾</span></summary>
-      <div class="obody">
-      <p class="intro" data-en="Only for customers with agreed terms: send your orders here, by phone, WhatsApp or email. For prices, terms and new products, contact me.">Solo per i clienti con condizioni già concordate: inviate qui i vostri ordini, per telefono, WhatsApp o email. Per prezzi, condizioni e nuovi prodotti contattate me.</p>
-      <div class="row"><div><small data-en="Phone">Telefono</small></div><a id="t-ophone" href="tel:+390464505224">0464 505224</a></div>
-      <div class="row"><div><small>WhatsApp</small></div><a id="t-owa" href="https://wa.me/393423966779" target="_blank" rel="noopener">342 396 6779</a></div>
-      <div class="row"><div><small>Email</small></div><a id="t-omail" href="mailto:vendite.linfano@armanini.it">vendite.linfano@armanini.it</a></div>
-      </div>
-    </details>
-  </section>
-
-  <section>
-    <h2>Troticoltura Armanini</h2>
-    <div class="card">
-      <p class="intro" data-en="Products, locations and shops are on the official website.">Prodotti, sedi e punti vendita sono sul sito ufficiale.</p>
-      <a class="weblink" id="t-web" href="#" target="_blank" rel="noopener">
-        <img src="LOGO%20ARMANINI/logo-armanini-bianco.png" alt="">
-        <span><b data-en="Visit the official website">Visita il sito ufficiale</b><small>armanini.it</small></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-en="Share">Condividi</h2>
-    <div class="card qrbox"><img src="qr.svg" alt="QR code"><p data-en="Scan the code to open this page.">Inquadra il codice per aprire questa pagina.</p></div>
-  </section>
-
-  <footer>
-    <p>© 2026 Volodymyr Mysechko · Troticoltura Armanini</p>
-    <p data-en="This site uses no cookies and stores no data.">Questo sito non usa cookie e non salva dati.</p>
-    <p><a href="../privacy.html">Privacy</a></p>
-  </footer>
-</div>
-
-<script>
+<style>@font-face{font-family:Poppins;src:url(pr.woff2) format('woff2');font-weight:400}@font-face{font-family:Poppins;src:url(ps.woff2) format('woff2');font-weight:600}@font-face{font-family:Poppins;src:url(pb.woff2) format('woff2');font-weight:700}
+:root{--v:#08b0a0;--v2:#00837f;--v3:#005f5c;--c:#f1fbfa;--foglia:72px 0 72px 0}*{box-sizing:border-box;margin:0;padding:0}body{font:400 17px/1.6 Poppins,sans-serif;color:#26403e;background:#fff}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}.w{max-width:1120px;margin:0 auto;padding:0 24px}:focus-visible{outline:3px solid var(--v3);outline-offset:3px}
+.bar .w{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}.bar img{height:74px;width:auto}.lang button{border:0;background:none;color:var(--v3);padding:8px 10px;font-weight:600;opacity:.55}.lang .on{opacity:1;border-bottom:3px solid var(--v)}
+.hero{background:var(--v2);color:#fff;overflow:hidden}.hero .g{display:grid;grid-template-columns:1fr 1.05fr;min-height:480px}.hero .tx{padding:64px 48px 64px max(24px,calc((100vw - 1120px)/2 + 24px));align-self:center}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.08;font-weight:700}.ruolo{font-size:22px;line-height:1.35;margin-top:12px}.pic{background:#79b6b1 url(iridea.jpg) 0% 45%/108% no-repeat;border-radius:110px 0 110px 0;margin:28px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.act a,.act button{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;border:2px solid #fff;background:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px}.act svg{width:21px;height:21px}.act .p{background:#fff;color:var(--v3)}.act a:hover,.act button:hover{background:var(--c);color:var(--v3)}
+h2{font-size:clamp(25px,2.7vw,34px);line-height:1.18;color:var(--v3);font-weight:700}.a{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:84px;padding-bottom:84px;align-items:center}.me{background:var(--v3);color:#fff;border-radius:var(--foglia);padding:48px}.me h2{color:#fff}.me>p{margin:10px 0 18px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.3)}.row small{font-size:15px}.row a{font-weight:600;text-align:right;white-space:nowrap;text-underline-offset:4px;word-break:break-word}
+.st{list-style:none;counter-reset:s;margin-top:24px}.st li{counter-increment:s;position:relative;padding:0 0 24px 58px}.st li:before{content:counter(s);position:absolute;left:0;top:0;font-size:34px;line-height:1;font-weight:700;color:var(--v)}.st b{display:block;color:var(--v3);font-size:19px}
+.pr{background:var(--c);padding:80px 0}.pr p{margin-top:8px}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}.pg figure{color:var(--v3);font-weight:600}.pg img{width:100%;aspect-ratio:1.25;object-fit:cover;margin-bottom:12px;background:#79b6b1}.pg figure:first-child img{border-radius:var(--foglia)}.pg figure:last-child img{border-radius:0 72px 0 72px}
+.sito{display:inline-block;margin-top:34px;background:var(--v2);color:#fff;border-radius:99px;padding:14px 28px;font-weight:600;text-decoration:none}.sito:hover{background:var(--v3)}
+.o{display:grid;grid-template-columns:1fr 250px;gap:64px;padding-top:76px;padding-bottom:76px;align-items:start}details{border:2px solid var(--v);border-radius:0 40px 0 40px;padding:24px 32px}summary{cursor:pointer;color:var(--v3);font-weight:700;font-size:21px}details p{margin:12px 0}details .row{border-color:#cfe9e5}.qr{text-align:center;font-size:15px}.qr img{width:200px;margin:0 auto 10px}
+footer{background:var(--v2);color:#fff;font-size:15px;padding:24px 0}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.row a{font-size:16px}.row small{font-size:14px}.hero .g{display:flex;flex-direction:column-reverse}.hero .tx{padding:8px 24px 44px;align-self:stretch}.pic{height:235px;margin:24px 0 26px 24px;border-radius:72px 0 72px 0}.act a,.act button{flex:1 1 40%;justify-content:center}.a,.o{grid-template-columns:1fr;gap:48px;padding-top:56px;padding-bottom:56px}.me{padding:36px 26px}.pg{grid-template-columns:1fr 1fr}.pg figure:last-child{grid-column:1/3}.pg figure:last-child img{aspect-ratio:2}.pr{padding:56px 0}details{padding:20px 22px}}</style></head><body><div class="bar"><div class="w"><img src="logo.png" alt="Troticoltura Armanini"><div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" class="on">IT</button><button type="button" data-lang="en">EN</button></div></div></div>
+<header class="hero"><div class="g"><div class="tx"><h1>Volodymyr Mysechko</h1><p class="ruolo" data-en="B2B sales for Troticoltura Armanini">Commerciale B2B di Troticoltura Armanini</p><div class="act"><a class="p" id="a-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 01-2-2l1-1-1-2z"/></svg>WhatsApp</a><a id="a-call" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span data-en="Call">Chiama</span></a><a id="a-mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a><button id="a-vcf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0114 0"/><path d="M19 8v6M16 11h6"/></svg><span data-en="Save contact">Salva contatto</span></button></div></div><div class="pic" role="img" aria-label="Trota iridea"></div></div></header>
+<main><div class="w a"><div><h2 data-en="How to start">Come iniziare</h2><ol class="st"><li><b data-en="Contact me">Contattatemi</b><span data-en="I present the products and send you the price list.">Vi presento i prodotti e vi mando il listino.</span></li><li><b data-en="We agree on the terms">Concordiamo le condizioni</b><span data-en="Prices, formats, delivery days and payments.">Prezzi, formati, giorni di consegna e pagamenti.</span></li><li><b data-en="Order from the office">Ordinate all'ufficio</b><span data-en="Orders go directly to the Armanini orders office.">Gli ordini vanno direttamente all'ufficio ordini Armanini.</span></li></ol></div>
+<div class="me"><h2 data-en="Talk to me about">Parlate con me per</h2><p data-en="Price list, terms, new partnerships and new products.">Listino e prezzi, condizioni, nuove collaborazioni e nuovi prodotti.</p><div class="row"><small data-en="Phone and WhatsApp">Telefono e WhatsApp</small><a id="t-phone" href="#"></a></div><div class="row"><small data-en="Email">Email</small><a id="t-mail" href="#"></a></div><div class="row"><small>LinkedIn</small><a href="https://www.linkedin.com/in/volodymyr-mysechko/" target="_blank" rel="noopener">volodymyr-mysechko</a></div></div></div>
+<section class="pr"><div class="w"><h2 data-en="Freshwater fish from the Alps">Il pesce d'acqua dolce delle Alpi</h2><p data-en="Trout and char raised in Trentino since 1963.">Trote e salmerini allevati in Trentino dal 1963.</p><div class="pg"><figure><img src="filetto.jpg" alt=""><figcaption data-en="Salmon trout fillets">Filetti di trota salmonata</figcaption></figure><figure><img src="butterfly.jpg" alt=""><figcaption data-en="Butterfly trout">Trota butterfly</figcaption></figure><figure><img src="salmerino.jpg" alt=""><figcaption data-en="Char fillets">Filetti di salmerino</figcaption></figure></div><a class="sito" id="t-web" href="#" target="_blank" rel="noopener"><span data-en="See all products on armanini.it">Vedi tutti i prodotti su armanini.it</span></a></div></section>
+<div class="w o"><details><summary><span data-en="Already a customer? Order here">Siete già clienti? Ordinate qui</span></summary><p data-en="For customers with agreed terms.">Per chi ha già concordato le condizioni.</p><div class="row"><small data-en="Orders office phone">Telefono ufficio ordini</small><a id="t-ophone" href="#"></a></div><div class="row"><small data-en="WhatsApp">WhatsApp</small><a id="t-owa" href="#"></a></div><div class="row"><small data-en="Email">Email</small><a id="t-omail" href="#"></a></div></details><div class="qr"><img src="qr.svg" alt="QR code"><span data-en="Scan the code to open this page.">Inquadrate il codice per aprire questa pagina.</span></div></div></main>
+<footer><div class="w"><span>© 2027 Volodymyr Mysechko</span><a href="/privacy.html">Privacy</a></div></footer><script>
   // ===== CONFIG =====
   // Numeri in formato internazionale senza + e senza spazi, es. "393331234567"
   var CONFIG = {
@@ -287,6 +116,4 @@
     if (saved === 'en') setLang('en');
   })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0059c863e0b4dab8c7097dab4bb5051"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
-</html>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0059c863e0b4dab8c7097dab4bb5051"}'></script><!-- End Cloudflare Web Analytics --></body></html>
