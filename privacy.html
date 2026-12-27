@@ -37,6 +37,8 @@
   [data-l="en"]{display:none}
   html[lang="en"] [data-l="it"]{display:none}
   html[lang="en"] [data-l="en"]{display:block}
+  .torna b{font-weight:600}
+  .fine{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
   @media (max-width:600px){ main{padding:24px 18px;margin:20px auto 32px} h1{font-size:25px} }
 </style>
 </head>
@@ -44,7 +46,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="./">← Volodymyr Mysechko <span>·</span> B2B</a>
+    <a class="torna" href="/">← <b data-t="torna">Torna al sito</b></a>
     <div class="lang" role="group" aria-label="Lingua / Language">
       <button type="button" data-lang="it" class="on">IT</button>
       <button type="button" data-lang="en">EN</button>
@@ -185,20 +187,36 @@
   <p>I may update this notice. The date of the last update is always shown at the top.</p>
 </div>
 
+<p class="fine"><a class="torna" href="/">← <b data-t="torna">Torna al sito</b></a></p>
 </main>
 </div>
 
 <script>
   (function () {
+    // Torna alla pagina da cui si arriva (solo pagine di questo sito)
+    var PAG = {
+      '/':          ['Torna al sito', 'Back to the website'],
+      '/contatti/': ['Torna ai contatti', 'Back to contacts'],
+      '/personale/':['Torna ai contatti', 'Back to contacts'],
+      '/armanini/': ['Torna alla pagina Armanini', 'Back to the Armanini page']
+    };
+    var da = '/';
+    try {
+      var r = new URL(document.referrer), p = r.pathname.replace(/index\.html$/, '');
+      if (r.origin === location.origin && Object.prototype.hasOwnProperty.call(PAG, p)) da = p;
+    } catch (e) {}
+    document.querySelectorAll('.torna').forEach(function (a) { a.href = da; });
+
     function setLang(l) {
+      document.querySelectorAll('[data-t="torna"]').forEach(function (b) { b.textContent = PAG[da][l === 'en' ? 1 : 0]; });
       document.documentElement.lang = l;
       document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
-      try { localStorage.setItem('lang', l); } catch (e) {}
     }
-    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+    function salva(l) { try { localStorage.setItem('lang', l); } catch (e) {} }
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); salva(b.dataset.lang); }); });
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    if (saved === 'en') setLang('en');
+    setLang(saved === 'en' ? 'en' : 'it');
   })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0059c863e0b4dab8c7097dab4bb5051"}'></script><!-- End Cloudflare Web Analytics -->
